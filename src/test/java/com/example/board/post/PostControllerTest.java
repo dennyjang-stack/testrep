@@ -220,6 +220,47 @@ class PostControllerTest {
     }
 
     @Test
+    @DisplayName("수정 요청의 본문이 공백이면 400을 반환한다")
+    void update_post_with_blank_content_returns_400() throws Exception {
+        // when & then
+        mockMvc.perform(put("/posts/{id}", 1L)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"title":"제목","content":"   "}
+                                """))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors[?(@.field == 'content')]").exists());
+    }
+
+    @Test
+    @DisplayName("수정 요청의 제목이 100자를 넘으면 400을 반환한다")
+    void update_post_with_title_over_100_chars_returns_400() throws Exception {
+        // given
+        String tooLongTitle = "가".repeat(101);
+
+        // when & then
+        mockMvc.perform(put("/posts/{id}", 1L)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"title\":\"" + tooLongTitle + "\",\"content\":\"본문\"}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors[?(@.field == 'title')]").exists());
+    }
+
+    @Test
+    @DisplayName("수정 요청의 본문이 5000자를 넘으면 400을 반환한다")
+    void update_post_with_content_over_5000_chars_returns_400() throws Exception {
+        // given
+        String tooLongContent = "가".repeat(5001);
+
+        // when & then
+        mockMvc.perform(put("/posts/{id}", 1L)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"title\":\"제목\",\"content\":\"" + tooLongContent + "\"}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors[?(@.field == 'content')]").exists());
+    }
+
+    @Test
     @DisplayName("존재하는 글을 삭제하면 204를 반환한다")
     void delete_post_returns_204_when_exists() throws Exception {
         // when & then

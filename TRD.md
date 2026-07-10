@@ -22,17 +22,17 @@
 
 ## Acceptance criteria
 
-- [ ] `POST /posts` — `{title, author, content}` → **201**, 본문에 `id`·`createdAt` 포함, `Location: /posts/{id}` 헤더 반환
-- [ ] `GET /posts` — **200**, 글 목록을 `createdAt` 내림차순으로 반환 (글이 없으면 빈 배열 `[]`)
-- [ ] `GET /posts/{id}` — 존재하면 **200** + 해당 글, 없으면 **404**
-- [ ] `PUT /posts/{id}` — `{title, content}` → **200** + 수정된 글, 없으면 **404**
-- [ ] `PUT /posts/{id}` 는 `author`와 `createdAt`을 변경하지 않고, `updatedAt`을 갱신한다
-- [ ] `DELETE /posts/{id}` — 존재하면 **204**, 없으면 **404**
-- [ ] `title` 또는 `content`가 빈 값(공백 포함)이면 **400**, 응답에 어떤 필드가 왜 틀렸는지 포함
-- [ ] `title` 100자 초과 또는 `content` 5,000자 초과면 **400**
-- [ ] 모든 에러 응답은 `{timestamp, status, message, errors[]}` 형태를 따른다
-- [ ] 시간 값은 모두 ISO-8601(UTC) 문자열로 직렬화된다
-- [ ] 위 각 항목마다 **성공 케이스와 실패 케이스 테스트**가 존재하고 전부 통과한다
+- [x] `POST /posts` — `{title, author, content}` → **201**, 본문에 `id`·`createdAt` 포함, `Location: /posts/{id}` 헤더 반환
+- [x] `GET /posts` — **200**, 글 목록을 `createdAt` 내림차순으로 반환 (글이 없으면 빈 배열 `[]`)
+- [x] `GET /posts/{id}` — 존재하면 **200** + 해당 글, 없으면 **404**
+- [x] `PUT /posts/{id}` — `{title, content}` → **200** + 수정된 글, 없으면 **404**
+- [x] `PUT /posts/{id}` 는 `author`와 `createdAt`을 변경하지 않고, `updatedAt`을 갱신한다
+- [x] `DELETE /posts/{id}` — 존재하면 **204**, 없으면 **404**
+- [x] `title` 또는 `content`가 빈 값(공백 포함)이면 **400**, 응답에 어떤 필드가 왜 틀렸는지 포함
+- [x] `title` 100자 초과 또는 `content` 5,000자 초과면 **400**
+- [x] 모든 에러 응답은 `{timestamp, status, message, errors[]}` 형태를 따른다
+- [x] 시간 값은 모두 ISO-8601(UTC) 문자열로 직렬화된다
+- [x] 위 각 항목마다 **성공 케이스와 실패 케이스 테스트**가 존재하고 전부 통과한다
 
 ## Out of scope
 

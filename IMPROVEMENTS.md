@@ -25,3 +25,7 @@ _Open items use "- [ ]". Empty Open list + green verify is the signal to create 
 - 남은 Open 항목 없음, 빌드 그린, TRD 인수 조건 11개 전부 체크 완료 → DONE 신호 조건 충족(단, DONE 파일 생성은 EVALUATE 페이즈의 몫이므로 여기서는 생성하지 않음).
 
 ## Verify failures
+
+## Evaluate
+
+- (evaluate/c1) EVALUATE 검토 완료: TRD 인수 조건 11개 모두 `- [x]`이고 마지막 VERIFY가 green(`./gradlew clean build` 종료 코드 0, 테스트 33개 통과). VERIFY의 체크 근거를 프로덕션 코드·테스트와 직접 대조해 독립 검증했고, 되돌릴 부실 체크는 없었다. 특히 목록 정렬(createdAt 내림차순·id tie-break)과 수정 불변성(author·createdAt 승계, updatedAt만 갱신)은 컨트롤러 목이 아니라 실제 `Clock`+실제 저장소를 쓰는 `PostServiceTest`로 결정적으로 검증됨을 확인. TRD 범위 내 남은 미흡 항목 없음 → 루프 종료(DONE 생성).
